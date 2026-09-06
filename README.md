@@ -13,4 +13,4 @@
 
 ## 部署
 
-此專案使用 GitHub Pages 自動部署。每次推送到 `main` 分支後，GitHub Actions 會發布最新版網頁。
+此專案使用 GitHub Pages 部署。GitHub Pages 來源設定為 `main` 分支的 `/ (root)`，每次推送到 `main` 後會發布最新版網頁。
