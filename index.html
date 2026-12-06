@@ -141,9 +141,10 @@ h1 { margin:0; font-size:clamp(38px,4.7vw,68px); line-height:1.04; letter-spacin
   .side { padding:17px; } .text { font-size:16px; }
 }
 </style>
+<link rel="stylesheet" href="assets/week-content.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="mapTop">
   <div class="top">
     <div class="brand">
       <div class="logo"></div>
@@ -191,6 +192,8 @@ h1 { margin:0; font-size:clamp(38px,4.7vw,68px); line-height:1.04; letter-spacin
         <span class="tag" id="stageTag">✦ 任務階段｜起點區</span>
       </div>
 
+      <button class="task-link detail-jump" id="weekDetailJump" type="button" aria-controls="weekDetails" hidden></button>
+
       <div class="section"><h3>課堂內容</h3><div class="text" id="summary"></div></div>
       <div class="section"><h3>本週任務</h3><div class="text" id="mission"></div></div>
       <div class="section"><h3>任務目標</h3><div class="text" id="goal"></div></div>
@@ -201,34 +204,111 @@ h1 { margin:0; font-size:clamp(38px,4.7vw,68px); line-height:1.04; letter-spacin
       <div class="section"><h3>本關你會帶走</h3><ul class="list" id="takeaway"></ul></div>
       <div class="section"><h3>AI 夥伴提示</h3><div class="text" id="aiTip"></div></div>
 
-      <section class="section week-resource" id="aiTask" data-resource-week="15" hidden aria-labelledby="aiTaskTitle">
-        <h3 id="aiTaskTitle">真假試煉・AI 協作實作</h3>
-        <div class="task-links">
-          <a class="task-link" href="ai-guide.html">閱讀三個案例與複製協作指令</a>
-        </div>
-      </section>
 
-      <section class="section week-resource" id="finalTask" data-resource-week="17" hidden aria-labelledby="finalTaskTitle">
-        <h3 id="finalTaskTitle">期末作品・形式、評分與繳交</h3>
-        <div class="task-links">
-          <a class="task-link" href="final-story.html">查看作品形式、評分與繳交資訊</a>
-        </div>
-      </section>
-
-      <div class="section">
-        <h3>評分標準與配分</h3>
+      <details class="section course-reference" open>
+        <summary>課程評分標準與配分</summary>
         <ul class="score-list">
           <li class='score-item'><strong>平時成績 50%</strong><br>出席率 10%＋分組討論、課堂參與與平時作業 40%</li><li class='score-item'><strong>期中評量 10%</strong><br>心智圖筆試／期中檢核</li><li class='score-item'><strong>期末報告 40%</strong><br>文字、圖像或影音敘事三選一（詳見期末作品說明）</li>
         </ul>
-      </div>
+      </details>
 
-      <div class="section">
-        <h3>AI 運用指南</h3>
+      <details class="section course-reference" open>
+        <summary>課程 AI 運用指南</summary>
         <ul class="guide-list">
           <li>AI 可以作為提問者、整理者、回饋者與共創助手，但不能代寫你的生命經驗。</li><li>以自己的生命經驗與素材開始，可先與 AI 提問對話，再由自己完成作品；請勿直接生成或擴寫整篇期末作品。</li><li>若使用 AI 產圖、腳本、回饋或整理，請簡要標示使用方式或附上協作紀錄。</li><li>是否接受 AI 建議，必須由你自行判斷；保留個人聲音比『寫得像 AI』更重要。</li><li>涉及私密或敏感內容時，可使用代稱、匿名、模糊處理，保留不公開的權利。</li>
         </ul>
-      </div>
+      </details>
     </aside>
+  </section>
+
+  <section class="week-details" id="weekDetails" hidden aria-label="本週完整內容">
+    <div class="detail-toolbar">
+      <div><div class="detail-eyebrow">繼續這一站的旅程</div><nav class="detail-switcher" aria-label="切換完整內容週次">
+        <button type="button" data-detail-week="15" aria-controls="week15-content" aria-pressed="false">W15 · 真假試煉</button>
+        <button type="button" data-detail-week="16" aria-controls="week16-content" aria-pressed="false">W16 · 重寫之塔</button>
+        <button type="button" data-detail-week="17" aria-controls="week17-content" aria-pressed="false">W17 · 轉職關卡</button>
+      </nav></div>
+      <div class="detail-actions"><button type="button" data-back-to-map>↑ 回到地圖</button><button type="button" data-print-week>列印本週說明</button></div>
+    </div>
+    <article class="week15-content" id="week15-content" data-week-panel="15" hidden>
+<div class="document-main"><header><div class="tag">W15 · 真假試煉 · AI 協作指南</div><h2 class="document-title">讓 AI 成為你的書寫夥伴</h2><p class="gold">不是讓 AI 替你寫得更多，而是讓 AI 陪你想得更深。</p><p>故事是你的，感受是你的，意義也應該由你自己發現。</p></header><nav><a href="#week15-notice">重要公告</a><a href="#week15-cases">三個案例</a><a href="#week15-compare">流程比較</a><a href="#week15-rules">協作界線</a><a href="#week15-prompt">複製指令</a></nav><section class="panel" id="week15-notice"><h2>重要公告｜期末生命書寫</h2><p>本次期末生命書寫鼓勵同學適度運用 AI 作為創作的協作者，但<strong>請勿直接使用 AI 生成生命故事，作為自己的期末作品。</strong></p><p>生命書寫不只是完成一篇文字流暢的文章，更重要的是透過回顧、整理與書寫，重新認識自己的生命經驗。AI 可以協助你書寫，但不能代替你經歷、感受、思考與理解自己的生命。</p><p>老師將於 12 月 7 日課堂說明 AI 協作的方向、方法與使用限制。在此之前，請先回顧自己的經驗、蒐集素材，不必急著請 AI 生成完整文章。</p></section><section id="week15-cases"><h2>三個案例｜打開看看差異</h2><p class="note">原文為匿名學生作品節錄；NG 文字及協作對話均為模擬教學示範，不代表學生實際使用 AI 或真實回答。</p>
+<details><summary>案例 01｜從加入球隊到成為大人</summary><h3>學生原始文字（節錄）</h3><blockquote>國中算是我人生第一次重大時段，我加入了球隊，開啟了我即痛苦又痛快的國中生涯，我體會了球隊必要的紀律、教練給的巨大壓力、輸球的自責。但也是因為這樣，讓我更像一個大人了！</blockquote><div class="cols"><article class="bad"><h3>✕ NG｜直接 AI 擴寫</h3><strong>給 AI 的指令</strong><p>幫我擴寫成1000字感人的生命故事，要有文學性和成長。</p><strong>AI 生成文字示例</strong><p>每當夕陽灑落在球場上，汗水浸透我的球衣，我總會想起教練嚴厲卻充滿期待的眼神。無數個疲憊的夜晚，我曾經想過放棄，甚至躲在角落偷偷流淚。然而，隊友們溫暖的鼓勵，讓我重新找回堅持下去的勇氣。那段青春歲月讓我明白，真正的成長是在每一次跌倒後，依然有勇氣重新站起來。</p><h3>老師為什麼不接受？</h3><ul><li>夕陽、流淚及隊友鼓勵未見於原文。</li><li>教練的期待與成長意義由 AI 擅自決定。</li></ul></article><article class="good"><h3>✓ OK｜AI 提問協作</h3><strong>給 AI 的指令</strong><p>請不要擴寫，透過提問幫我理解「痛苦又痛快」與「更像一個大人」的意思。</p><p class="note">模擬對話</p><div class="chat"><div class="ai"><span class="who">AI</span>球隊生活中，什麼事情讓你最痛苦？</div><div class="student"><span class="who">學生（模擬）</span>有一次比賽，我因為失誤害球隊輸了，回家後一直想著那件事。</div><div class="ai"><span class="who">AI</span>當時其他人怎麼回應？你又怎麼看待自己的失誤？</div><div class="student"><span class="who">學生（模擬）</span>其實沒有人罵我，是我自己覺得對不起大家。</div><div class="ai"><span class="who">AI</span>你所說的長大，對你而言是什麼意思？</div></div></article></div><p><strong>協作的價值：</strong>從一句成長結論出發，探索學生自己理解的責任感與團隊關係。</p></details><details><summary>案例 02｜那些半夜偷看小說的日子</summary><h3>學生原始文字（節錄）</h3><blockquote>國中印象最深最喜歡做的事就是看小說，那時候對小說的喜愛已經到很瘋狂的地步了，上課偷看、下課要看、回家也看，甚至半夜開著小燈也要看……就這樣一直持續到高中才沒有那麼吸引我。</blockquote><div class="cols"><article class="bad"><h3>✕ NG｜直接 AI 擴寫</h3><strong>給 AI 的指令</strong><p>幫我寫得更優美、有哲理，加入內心感受和人生反思。</p><strong>AI 生成文字示例</strong><p>在那段迷惘而孤獨的青春歲月裡，小說成了我心靈唯一的避風港。每當現實世界讓我感到窒息，我便躲進文字所構築的宇宙。如今的我終於明白，當年沉迷的並不是小說本身，而是那個渴望逃離現實、尋找自我的少年。閱讀也讓我逐漸學會與自己和解。</p><h3>老師為什麼不接受？</h3><ul><li>喜愛小說不代表孤獨或逃避現實。</li><li>原文沒有與自己和解的描述。</li></ul></article><article class="good"><h3>✓ OK｜AI 提問協作</h3><strong>給 AI 的指令</strong><p>請幫我回想閱讀的樂趣、生活細節及興趣改變的原因，不要推測心理狀態。</p><p class="note">模擬對話</p><div class="chat"><div class="ai"><span class="who">AI</span>當時最喜歡哪一類小說？為什麼？</div><div class="student"><span class="who">學生（模擬）</span>玄幻小說，因為很想知道主角接下來會遇到什麼事情。</div><div class="ai"><span class="who">AI</span>半夜開著小燈看書時，你還記得哪些細節？</div><div class="student"><span class="who">學生（模擬）</span>聽到腳步聲就趕快把書收起來，假裝睡覺。</div><div class="ai"><span class="who">AI</span>到了高中，小說不再那麼吸引你。你記得當時生活有哪些變化嗎？</div></div></article></div><p><strong>協作的價值：</strong>平凡日常也值得記錄，不必強行變成療癒故事。</p></details><details><summary>案例 03｜可惡的老師</summary><h3>學生原始文字（節錄）</h3><blockquote>可惡的老師，那位老師是我的科主任。我是班上的實習股長……主任就說要先把實習日誌完成才能把畢業證書給我，所以我畢業典禮結束還跑回學校補實習日誌。還有一次我的總成績在五十九分，他還不讓我過，害我還花時間來學校補考。這老師真棒啊。</blockquote><div class="cols"><article class="bad"><h3>✕ NG｜直接 AI 擴寫</h3><strong>給 AI 的指令</strong><p>幫我寫得更有意義，最後要有正向反思與成長，讓老師感動。</p><strong>AI 生成文字示例</strong><p>曾經，我以為科主任是我求學過程中最可惡的人。然而，隨著年齡增長，我漸漸理解了他的用心良苦。那一份遲來的畢業證書，是他送給我最珍貴的人生禮物。如果沒有他當年的堅持，我或許永遠不會明白責任的重要性。老師，謝謝您當年沒有放棄我。</p><h3>老師為什麼不接受？</h3><ul><li>學生沒有表示原諒或感謝老師。</li><li>AI 消除了原文的不滿與諷刺，強加正向結局。</li></ul></article><article class="good"><h3>✓ OK｜AI 提問協作</h3><strong>給 AI 的指令</strong><p>請幫我釐清當時的感受和現在的看法，不要勸我原諒老師或強迫我找到正向意義。</p><p class="note">模擬對話</p><div class="chat"><div class="ai"><span class="who">AI</span>你最後寫「這老師真棒啊」，你想表達什麼？</div><div class="student"><span class="who">學生（模擬）</span>大家畢業典禮結束都可以回家了，只有我還要回去補日誌。</div><div class="ai"><span class="who">AI</span>那一天你還記得自己有哪些想法或感受？</div><div class="student"><span class="who">學生（模擬）</span>就是覺得很煩，也覺得自己的畢業典禮好像跟別人不一樣。</div><div class="ai"><span class="who">AI</span>現在回頭看，你希望哪些事情有所不同？也可以維持原來的看法。</div></div></article></div><p><strong>協作的價值：</strong>可以理解情緒，不必強迫自己原諒或找到正向意義。生命書寫允許未完成。</p></details></section><section class="panel" id="week15-compare"><h2>兩種寫作歷程</h2><div class="cols"><div class="bad steps"><h3>✕ AI 代寫</h3><div>提供原始素材</div><span class="arrow">↓</span><div>AI 補充情節與情緒</div><span class="arrow">↓</span><div>AI 建構人生意義</div><span class="arrow">↓</span><div>交出 AI 生成文章</div><p>文章變長，未必更了解自己。</p></div><div class="good steps"><h3>✓ AI 協作</h3><div>提供原始素材</div><span class="arrow">↓</span><div>AI 提問、自己回答</div><span class="arrow">↕</span><div>回憶、覺察、重新理解</div><span class="arrow">↓</span><div>自己整理並完成作品</div><p>有機會更深入了解自己。</p></div></div></section><section class="panel" id="week15-rules"><h2>協作界線</h2><div class="cols"><div class="good"><h3>可以做</h3><ul><li>協助回想經驗與感官細節</li><li>透過提問釐清情緒與觀點</li><li>提供不同角度供自己確認</li><li>整理文章架構、修正錯字</li><li>局部潤飾，保留自己的語氣</li><li>協助製作圖像或影音，仍須由自己決定敘事內容</li></ul></div><div class="bad"><h3>不可以做</h3><ul><li>虛構生命經驗及人物對話</li><li>替自己描述未曾確認的情緒</li><li>強加人生意義或正向結局</li><li>直接生成整篇期末作品</li></ul></div></div><p class="note">使用 AI 前請移除姓名、學號等個資，不必分享不願公開的私人經驗。具體規範以 12/7 課堂說明為準。</p></section><section class="panel" id="week15-prompt"><h2>你的 AI 協作指令</h2><p>複製以下指令，再貼入自己的匿名書寫素材。</p><textarea id="week15-promptText" readonly="" aria-label="生命書寫 AI 協作指令">你是我的生命書寫協作夥伴，而不是我的文章代筆者。
+
+我會提供自己曾寫過的生命故事素材。請透過提問幫助我回想時間、地點、人物、感官經驗、想法與情緒，探索這段經驗的影響及現在的看法。一次只問一個問題，等我回答後再追問。如果我不知道、不記得或不想回答，請尊重我的選擇。
+
+對話後，請協助整理書寫素材與文章架構，由我自己完成作品。
+
+不得虛構經驗、對話或感受；不得替我決定生命經驗的意義；不必把負面經驗變成正向故事；不要直接替我完成整篇文章。請保留我的語言風格。如有推測，請先提問確認。
+
+現在請閱讀我提供的素材，再開始向我提問。</textarea><button id="week15-copy" data-copy-from="week15-promptText" data-copy-status="week15-status">複製協作指令</button> <span id="week15-status" role="status"></span></section></div>
+    </article>
+    <article class="week16-content" id="week16-content" data-week-panel="16" hidden>
+<div class="revision-intro">
+  <div class="detail-eyebrow">W16 · 重寫之塔 · 修訂定稿</div>
+  <h2 id="week16-heading" class="document-title">讓故事更清楚，<br>也更像你自己。</h2>
+  <p>帶著自己的初稿與第十五週的協作紀錄，重新閱讀、做出選擇，再由自己完成定稿。修訂的重點是釐清經驗與表達，保留你的聲音。</p>
+</div>
+<nav class="document-nav" aria-label="修訂指引頁內導覽"><a href="#week16-process">修訂步驟</a><a href="#week16-decisions">判斷回饋</a><a href="#week16-record">修訂說明</a><a href="#week16-checklist">定稿檢查</a></nav>
+<section class="revision-section" id="week16-process" aria-labelledby="week16-process-title">
+  <div class="detail-eyebrow">01 · 重新閱讀</div><h3 id="week16-process-title">從初稿走向定稿</h3>
+  <div class="revision-grid">
+    <article><span class="revision-number">01</span><h4>回看自己的素材</h4><p>重讀初稿、生命書寫作品與協作紀錄。這個故事想留下什麼？有哪些人、事、物與感受，是你想說清楚的？</p></article>
+    <article><span class="revision-number">02</span><h4>整理故事的脈絡</h4><p>檢視開頭、事件之間的連結與收束。補充自己記得的具體細節；不知道、不記得或不願公開的內容，可以保留。</p></article>
+    <article><span class="revision-number">03</span><h4>由自己完成修訂</h4><p>選擇適合的回饋，調整敘事與表達。確認文字、圖像或影音呈現的經驗、感受與觀點，都出自自己的理解。</p></article>
+  </div>
+</section>
+<section class="revision-section" id="week16-decisions" aria-labelledby="week16-decisions-title">
+  <div class="detail-eyebrow">02 · 做出選擇</div><h3 id="week16-decisions-title">回饋可以接受，也可以修改或拒絕</h3>
+  <div class="revision-grid decision-grid">
+    <article><h4>接受</h4><p>建議符合自己的經驗，也讓表達更清楚。例如修正錯字、整理前後順序，或指出讀者不明白的地方。</p></article>
+    <article><h4>修改後採用</h4><p>方向有幫助，但用字、語氣或理解還不完全像自己。以自己的語言重寫，確認每個細節。</p></article>
+    <article><h4>拒絕</h4><p>建議加入未發生的情節、未確認的感受，或替你決定人生意義與正向結局。你可以保留原來的看法。</p></article>
+  </div>
+</section>
+<section class="revision-section revision-record" id="week16-record" aria-labelledby="week16-record-title">
+  <div><div class="detail-eyebrow">03 · 留下修訂的理由</div><h3 id="week16-record-title">你為什麼這樣改？</h3><p>簡要說明修改了什麼、為什麼修改。也可以記下自己沒有採用的建議與理由。以下提問可用來整理說明，無須照固定格式逐題作答。</p></div>
+  <div><label for="week16-recordText">修訂說明參考提問</label><textarea id="week16-recordText" readonly>我希望這個故事表達的是：
+
+這次我修改了：
+
+我這樣修改的原因是：
+
+對於收到的回饋，我選擇接受、調整或拒絕的是：
+
+如果使用 AI，我讓它協助的部分是：</textarea><button type="button" class="task-link" data-copy-from="week16-recordText" data-copy-status="week16-status">複製修訂說明提問</button><span id="week16-status" role="status"></span></div>
+</section>
+<section class="revision-section" id="week16-checklist" aria-labelledby="week16-checklist-title">
+  <div class="detail-eyebrow">04 · 定稿前回看</div><h3 id="week16-checklist-title">讀一遍，確認這仍然是你的故事</h3>
+  <div class="revision-checks">
+    <label><input type="checkbox">故事脈絡清楚，讀者能理解事件與經驗的連結。</label>
+    <label><input type="checkbox">細節與感受都經過自己確認，沒有為了完整而虛構內容。</label>
+    <label><input type="checkbox">保留自己的語氣與觀點，不必勉強寫出正向或完美的結局。</label>
+    <label><input type="checkbox">已決定哪些內容願意分享，哪些想保留給自己。</label>
+    <label><input type="checkbox">能說明修訂理由；若使用 AI，也能說明它協助的方式。</label>
+  </div>
+  <p class="revision-note">這份清單供自己檢查，不是額外的繳交表單。期末作品形式、評分與繳交資訊請切換到第十七週閱讀。</p>
+</section>
+
+    </article>
+    <article class="week17-content" id="week17-content" data-week-panel="17" hidden>
+<div class="document-main"><nav class="document-nav" aria-label="期末作品頁內導覽"><a href="#week17-formats">作品形式</a><a href="#week17-story">創作指引</a><a href="#week17-rubric">評分標準</a><a href="#week17-submit">繳交資訊</a></nav>
+<section aria-labelledby="week17-main-title" class="hero"><div><div class="eyebrow">終章劇場｜我的生命故事</div><h2 id="week17-main-title" class="document-title">我的<span>生命故事</span></h2><p class="lede">每個人的生命，<br>都是一本還在書寫的故事。</p><p class="intro">這一學期，我們從感官記憶、情緒年史、紀念品九宮格到生命圖像創作，慢慢回望自己的生命。現在，請選擇適合自己的方式，把那些片段、記憶、感受與理解，串連成一個屬於自己的故事。</p><a class="jump" href="#week17-formats">開始創作 <span aria-hidden="true">↓</span></a></div>
+<figure class="art" style="margin:0"><svg aria-label="相片、手寫筆記、風景卡片和紅色線條組成的生命記憶拼貼" role="img" viewBox="0 0 440 420" xmlns="http://www.w3.org/2000/svg"><defs><filter height="160%" id="week17-sh" width="160%" x="-30%" y="-30%"><feDropShadow dx="2" dy="5" flood-color="#433d75" flood-opacity=".17" stdDeviation="5"></feDropShadow></filter><pattern height="19" id="week17-rules" patternUnits="userSpaceOnUse" width="10"><path d="M0 18H10" stroke="#c9c3e4" stroke-width=".6"></path></pattern></defs><path d="M43 78 Q149 13 307 57 T403 337 Q309 406 112 371 T43 78" fill="#e5dff6" opacity=".56"></path><g filter="url(#week17-sh)" transform="translate(74 31) rotate(-8 108 139)"><rect fill="#fff7f5" height="280" rx="2" stroke="#bab7db" width="217"></rect><rect fill="url(#rules)" height="241" width="183" x="17" y="20"></rect><path d="M28 36V252" opacity=".6" stroke="#c68eac"></path><g fill="none" opacity=".7" stroke="#6f698d" stroke-linecap="round" stroke-width="1.8"><path d="M39 57q10-9 20 1t21-2t25 0t22-2t25 1M39 77q13-9 21-1t23 1t20-3t31 2M39 96q12-5 23-1t22-2t21 0t30 1M39 116q15-7 25 0t24-1t18 2"></path></g><text fill="#7762b2" font-family="Georgia,serif" font-size="19" font-style="italic" x="39" y="154">small memories</text><path d="M41 175q31-5 75 0" fill="none" stroke="#7762b2"></path></g><g filter="url(#week17-sh)" transform="translate(208 46) rotate(11 91 99)"><rect fill="#fffaf7" height="207" stroke="#cbd3ed" width="181"></rect><rect fill="#e5cde1" height="152" width="157" x="12" y="12"></rect><circle cx="126" cy="47" fill="#f3cb72" r="24"></circle><path d="M12 117L55 69 92 115 123 78 169 122V164H12" fill="#a392ca"></path><path d="M12 132L55 113 87 139 133 111 169 133V164H12" fill="#6f698d"></path><path d="M12 145Q56 127 100 148T169 143V164H12" fill="#9e9ac3"></path><path d="M110 164q-7-27 8-37t4-24" fill="none" stroke="#f9d2dd" stroke-width="7"></path><text fill="#625b8d" font-family="Georgia,serif" font-size="12" font-style="italic" x="16" y="187">a place I remember</text></g><path d="M250 74l-3-23 84-4 3 23z" fill="#d4a95a" opacity=".55"></path><g filter="url(#week17-sh)" transform="translate(57 239) rotate(-10 87 65)"><rect fill="#fffaf7" height="133" stroke="#c8c4e3" width="175"></rect><rect fill="#e8bdd0" height="94" width="155" x="10" y="10"></rect><path d="M10 82Q44 39 75 72T165 60V104H10" fill="#ad91cc"></path><path d="M10 93Q52 69 91 88T165 80V104H10" fill="#6f698d"></path><circle cx="45" cy="36" fill="#fde8b7" r="15"></circle><text fill="#76658e" font-family="Georgia,serif" font-size="11" font-style="italic" x="13" y="120">the way home</text></g><g filter="url(#week17-sh)" transform="translate(234 240) rotate(8 71 58)"><rect fill="#a27bc2" height="116" width="144"></rect><rect fill="none" height="102" opacity=".8" stroke="#cfd6ff" width="130" x="7" y="7"></rect><path d="M74 21c-8 19-28 25-34 38s13 24 23 15c5-5 9-10 11-13 4 8 14 23 27 15s3-24-10-35c-9-7-14-13-17-20Z" fill="none" stroke="#e9ecff" stroke-width="1.6"></path><path d="M74 61v32m-13 0h26" stroke="#e9ecff" stroke-width="1.4"></path><text fill="#e9ecff" font-family="Georgia,serif" font-size="10" letter-spacing="2" text-anchor="middle" x="72" y="103">STILL GROWING</text></g><path d="M39 182C-4 231 28 361 130 384c108 24 265 5 275-77 8-58-27-70-51-65-27 5-15 39 17 34" fill="none" opacity=".8" stroke="#7762b2" stroke-linecap="round" stroke-width="1.9"></path><circle cx="39" cy="182" fill="#7762b2" r="3.5"></circle></svg><figcaption class="figcaption">Fragments of a life, still unfolding.</figcaption></figure></section>
+
+<section class="section" id="week17-formats"><div class="section-head"><span class="number">01</span><div><h2>我的故事，我決定</h2><p>從三種方式中任選一種，完成期末作品。沒有優劣之分。</p></div></div><div class="formats">
+<article class="format"><div class="format-visual" style="background:#e9e4f7"><svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 300 180"><g transform="translate(68 22) rotate(-7 82 69)"><rect fill="#8174ab" height="138" opacity=".18" width="163" x="3" y="5"></rect><rect fill="#fffaf7" height="138" rx="3" stroke="#c0b9d7" width="163"></rect><path d="M81 1v136" stroke="#b8b6d8"></path><path d="M9 14h62m-62 15h62m-62 15h62m-62 15h62m-62 15h62m-62 15h62m-62 15h62m-62 15h62M91 14h62m-62 15h62m-62 15h62m-62 15h62m-62 15h62m-62 15h62m-62 15h62m-62 15h62" stroke="#dfeef5"></path><g fill="none" stroke="#6c628f" stroke-linecap="round" stroke-width="1.5"><path d="M13 25q9-6 17 0t17 0t17 0M13 40q9-4 17 0t17-1t17 0M13 55q9-6 17 0t17 0M95 25q9-6 17 0t17 0t17 0M95 40q9-4 17 0t17-1t17 0M95 55q9-6 17 0t17 0t17 0M95 70q9-6 17 0t17 0"></path></g></g><path d="M213 134l42-79 7 4-42 79-8 6z" fill="#7762b2"></path><path d="M212 144l8-6-7-4z" fill="#6f698d"></path></svg></div><div class="format-body"><span class="letter">A / WRITING</span><h3>文字敘事</h3><div class="metric">約 <strong>1000</strong> 字</div><p>用文字寫出一段屬於自己的生命故事。可以是散文、自傳、書信或圖文故事。</p><p class="fine">可搭配圖片，但不強制。</p></div></article>
+<article class="format"><div class="format-visual" style="background:#e0eff5"><svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 300 180"><g transform="translate(48 38) rotate(-12 53 56)"><rect fill="#75658d" height="114" opacity=".18" width="106" x="3" y="5"></rect><rect fill="#fffaf7" height="114" width="106"></rect><rect fill="#c9c3e4" height="79" width="92" x="7" y="7"></rect><circle cx="73" cy="30" fill="#f3cb72" r="14"></circle><path d="M7 68l33-32 26 30 33-23v43H7" fill="#9986bb"></path><path d="M7 75l30-12 25 13 37-15v25H7" fill="#605987"></path><path d="M14 97h37" stroke="#b7b2d1"></path></g><g transform="translate(121 18) rotate(8 48 58)"><rect fill="#75658d" height="119" opacity=".18" width="96" x="3" y="4"></rect><rect fill="#b88fe7" height="119" width="96"></rect><rect fill="none" height="105" stroke="#e5cde1" width="82" x="7" y="7"></rect><path d="M47 24c-10 25-28 28-25 44s20 11 25 2c5 9 22 14 26-2s-15-19-26-44zm0 44v25" fill="none" stroke="#e9ecff" stroke-width="1.8"></path></g><g transform="translate(169 83) rotate(13 43 33)"><rect fill="#75658d" height="69" opacity=".18" width="86" x="2" y="3"></rect><rect fill="#fffaf7" height="69" width="86"></rect><rect fill="#b4a2d0" height="49" width="74" x="6" y="6"></rect><path d="M6 43q18-27 36-7t38-3v22H6" fill="#76658e"></path><circle cx="23" cy="20" fill="#fde8b7" r="9"></circle></g></svg></div><div class="format-body"><span class="letter">B / IMAGES</span><h3>圖像敘事</h3><div class="metric">建議 <strong>6–10</strong> 張圖</div><p>選擇照片、圖片、故事卡或插畫，以簡報、拼貼、繪本等形式串成故事。</p><p class="fine">搭配文字說明或口述錄音；圖像數量可依故事需要調整。</p></div></article>
+<article class="format"><div class="format-visual" style="background:#f5e0e8"><svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 300 180"><g transform="translate(45 29)"><rect fill="#433d75" height="116" opacity=".19" width="210" x="3" y="5"></rect><rect fill="#394065" height="116" rx="5" width="210"></rect><rect fill="#c7b4e0" height="96" width="190" x="10" y="10"></rect><circle cx="153" cy="36" fill="#f3cb72" r="24"></circle><path d="M10 77l51-48 43 50 37-28 59 33v22H10" fill="#a38cc5"></path><path d="M10 91q50-35 100-8t90-4v27H10" fill="#71658d"></path><circle cx="105" cy="58" fill="#fff8e8" opacity=".94" r="20"></circle><path d="M100 48l15 10-15 10z" fill="#7762b2"></path><path d="M18 99h174" opacity=".6" stroke="#fff8e8"></path><path d="M18 99h64" stroke="#fff8e8" stroke-width="2"></path></g><g fill="#7762b2" opacity=".8"><rect height="7" width="3" x="105" y="154"></rect><rect height="15" width="3" x="111" y="150"></rect><rect height="23" width="3" x="117" y="146"></rect><rect height="13" width="3" x="123" y="151"></rect><rect height="9" width="3" x="129" y="153"></rect><rect height="21" width="3" x="135" y="147"></rect><rect height="11" width="3" x="141" y="152"></rect><rect height="17" width="3" x="147" y="149"></rect><rect height="7" width="3" x="153" y="154"></rect><rect height="15" width="3" x="159" y="150"></rect><rect height="9" width="3" x="165" y="153"></rect></g></svg></div><div class="format-body"><span class="letter">C / VIDEO</span><h3>影音敘事</h3><div class="metric"><strong>2–3</strong> 分鐘</div><p>運用照片、動畫、實景拍攝或插畫，搭配旁白或敘事字幕，說出你的故事。</p><p class="fine">不必本人出鏡；不必做滿三分鐘，也不必另繳千字文章。</p></div></article>
+</div><p class="note">三種方式只需完成一種。評量重點是故事本身，而不是媒介、技術或作品的華麗程度。</p></section>
+<section class="section" id="week17-story"><div class="section-head"><span class="number">02</span><div><h2>從哪裡開始說起？</h2><p>可以回顧成長歷程，也可以只聚焦於一段生命經驗。</p></div></div><div class="spread"><div><ul class="topics"><li>一段難以忘懷的成長記憶</li><li>一個對我產生重要影響的人</li><li>一件改變我的事情</li><li>關於夢想、選擇與迷惘</li><li>關於失去、陪伴與告別</li><li>那些平凡卻值得記住的日常</li><li>一個正在發生、還沒有結局的故事</li></ul><p class="note">你不必從出生開始說起，也不必經歷轟轟烈烈的人生。平凡的生活，同樣值得被記錄。</p></div><aside class="aside"><h3>翻一翻，這學期的作品</h3><p>你已經累積了許多生命故事的素材，不必從零開始。</p><ul><li>我的三項美好特質</li><li>感官生命地圖</li><li>情緒年史</li><li>紀念品九宮格</li><li>生命圖像創作</li></ul><p>哪些記憶一再出現？哪些人、事、物對你特別重要？試著重新選擇、排列、組合，發展出自己的故事。</p></aside></div></section>
+<section class="section"><div class="section-head"><span class="number">03</span><div><h2>說故事的五個方向</h2><p>這些是創作的線索，不是必須逐題回答的作業格式，也沒有固定順序。</p></div></div><div class="path"><article class="path-item"><span class="step">01 / LOOK BACK</span><h3>回望</h3><p>有哪些生命經驗，是我想要記住的？</p></article><article class="path-item"><span class="step">02 / FEEL</span><h3>感受</h3><p>當時的我，有過什麼樣的情緒與感受？</p></article><article class="path-item"><span class="step">03 / CONNECT</span><h3>連結</h3><p>哪些人、事、物與經驗，影響了現在的我？</p></article><article class="path-item"><span class="step">04 / UNDERSTAND</span><h3>理解</h3><p>現在回頭看，我如何理解那些經驗與當時的自己？</p></article><article class="path-item"><span class="step">05 / UNFOLD</span><h3>未完待續</h3><p>有沒有一些仍在發展、尚未找到答案的故事？</p></article></div></section>
+<section class="section" id="week17-rubric"><div class="section-head"><span class="number">04</span><div><h2>作品如何評分？</h2><p>三種形式適用相同的評分標準。</p></div></div><table class="rubric"><thead><tr><th scope="col">評量項目</th><th scope="col">說明</th><th scope="col">配分</th></tr></thead><tbody><tr><td>生命經驗</td><td>選材適切，具體呈現個人的生命經驗。</td><td>25%</td></tr><tr><td>敘事能力</td><td>故事脈絡清楚，內容具有連貫性。</td><td>25%</td></tr><tr><td>自我觀照</td><td>呈現自己對生命經驗的感受、理解或思考。</td><td>30%</td></tr><tr><td>媒介表達</td><td>適切運用所選擇的媒介，完整呈現故事。</td><td>20%</td></tr></tbody><tfoot><tr><td>合計</td><td></td><td>100%</td></tr></tfoot></table></section>
+<section class="section"><div class="section-head"><span class="number">05</span><div><h2>創作之前，想提醒你</h2></div></div><ul class="reminders"><li>生命故事不一定要感人，也不一定要有正向的結局。</li><li>你可以決定哪些故事願意分享，哪些故事想留給自己；不強制公開作品。</li><li>圖像與影片的重點在於敘事，而不是美編或剪輯技術。</li><li>AI 可以協助提問、回饋、整理素材、製作圖像或影音，但不能代替你敘說生命經驗；請保留自己的感受、觀點與作者聲音。</li><li>使用他人的照片、圖像或音樂時，請注意隱私、授權與來源。</li><li>請為自己的作品取一個有意義的名稱。</li></ul></section>
+<section class="section" id="week17-submit"><div class="section-head"><span class="number">06</span><div><h2>繳交期末作品</h2><p>確認你的作品已完成，並選擇正確的繳交方式。</p></div></div><dl class="submission"><div><dt>繳交期限</dt><dd>另行公告</dd></div><div><dt>繳交平台</dt><dd>FlipClass 課程作業區</dd></div><div class="wide"><dt>作品基本資料</dt><dd>班級、學號、姓名、作品名稱、選擇的敘事形式（A／B／C）。</dd></div></dl></section>
+<section class="closing"><div aria-hidden="true" class="ornament">❋</div><blockquote>你不需要急著為自己的故事<br>找到一個完美的結局。</blockquote><p>生命中有些事情已經找到答案，有些事情仍然不明白。這一次，試著用自己喜歡的方式，回望走過的路，看見現在的自己。因為，你的生命故事，值得被記錄。</p></section>
+</div>
+    </article>
+    <div class="detail-bottom"><button type="button" data-back-to-map>↑ 回到地圖，選擇下一站</button></div>
   </section>
 
   <div class="footer">115-1 中文閱讀與表達｜生命故事冒險地圖</div>
@@ -241,6 +321,7 @@ h1 { margin:0; font-size:clamp(38px,4.7vw,68px); line-height:1.04; letter-spacin
   </div>
 </div>
 
+<script src="assets/week-content.js"></script>
 <script>
 const weeks = [{"week": 1, "title": "新手登入", "region": "新手村", "stage": "起點區", "summary": "課程說明、薩提爾自我價值宣言、三個美好特質", "mission": "建立你的冒險者角色卡，寫下三個美好特質。", "goal": "完成自我介紹並留下第一張角色資料。", "reward": "角色卡 ×1", "takeaway": ["認識自己的起點", "完成角色設定", "建立本學期的冒險身份"], "ai": "如果不知道從哪裡開始，可以先想：別人眼中的我，和我心中的我，有什麼不一樣？", "icon": "🪪"}, {"week": 2, "title": "讀自己的履歷", "region": "新手村", "stage": "起點區", "summary": "辛波絲卡〈寫履歷表〉", "mission": "練習從文字裡看見自己，不只寫經歷，也寫你如何理解自己。", "goal": "把「我是誰」寫得比傳統履歷更真實。", "reward": "另類履歷 ×1", "takeaway": ["跳出制式自我介紹", "看見個人經驗的價值", "為故事建立自我視角"], "ai": "你可以問 AI：如果一份履歷要看出一個人的性格與生命感，應該補上哪些細節？", "icon": "📄"}, {"week": 3, "title": "技能工坊", "region": "故事平原", "stage": "敘事練習", "summary": "創意履歷＋心智圖", "mission": "把自己的生命關鍵字整理成心智圖。", "goal": "完成第一版生命地圖，建立你的技能樹。", "reward": "心智圖技能 ×1", "takeaway": ["整理生命關鍵字", "看見經驗之間的連結", "建立故事素材庫"], "ai": "如果素材很多，可以請 AI 協助分類：人物、事件、感受、轉折。", "icon": "🧠"}, {"week": 4, "title": "故事之門", "region": "故事平原", "stage": "敘事練習", "summary": "妙語說書人、敘事練習", "mission": "完成 60 秒生命小故事，練習事件、人物、轉折與細節。", "goal": "打開「怎麼說一個故事」的大門。", "reward": "故事說法 ×1", "takeaway": ["知道故事不是流水帳", "掌握轉折與節奏", "練習把經驗說給別人聽"], "ai": "你可以請 AI 幫你判斷：這段故事的起點、衝突、轉折和收束各在哪裡？", "icon": "📜"}, {"week": 5, "title": "氣味傳送點", "region": "記憶森林", "stage": "感官探索", "summary": "〈氣味〉、感官書寫", "mission": "從嗅覺打開記憶，寫下一段感官碎片。", "goal": "把抽象回憶寫成可被感覺到的畫面。", "reward": "感官碎片 ×1", "takeaway": ["用感官喚醒回憶", "讓文字變得有畫面", "蒐集細膩的故事質地"], "ai": "可以請 AI 追問：這段回憶除了氣味，還有什麼聲音、光線、觸感？", "icon": "🌿"}, {"week": 6, "title": "生命地圖", "region": "記憶森林", "stage": "感官探索", "summary": "感官生命地圖", "mission": "把人物、場景、聲音與氣味放上你的地圖。", "goal": "讓你的記憶地景成形。", "reward": "生命素材庫 A", "takeaway": ["回憶不再零散", "開始形成生命地景", "為主線鋪出更多路徑"], "ai": "如果卡住，可以請 AI 把素材整理成「地點—人物—情緒—事件」四欄。", "icon": "🧺"}, {"week": 7, "title": "物件召喚", "region": "關係迷宮", "stage": "關係線索", "summary": "紀念品九宮格", "mission": "從一件物品打開一段故事，也打開一段關係。", "goal": "找到物件背後的人與情感。", "reward": "物件故事 ×1", "takeaway": ["從物件回到關係", "看見故事中的重要他人", "找到回憶的情感入口"], "ai": "你可以讓 AI 問：這件物品為什麼留下來？它替你保留了什麼？", "icon": "🧸"}, {"week": 8, "title": "故事種子", "region": "關係迷宮", "stage": "主線解鎖", "summary": "選一條故事線", "mission": "從前面的素材中選出一件最想寫的事，完成 200 字故事種子。", "goal": "主線任務正式解鎖。從這一週開始，故事不再只是素材，而會開始聚焦成一條主線。", "reward": "故事種子 ×1", "takeaway": ["一個清楚的故事焦點", "一條可發展的主線", "後續 1000 字生命故事的起點"], "ai": "先從最有感覺的一件事開始，不必一次寫完人生。真正重要的，是找到你最想說的入口。", "icon": "🌱"}, {"week": 9, "title": "中途補給站", "region": "驛站", "stage": "素材盤點", "summary": "期中檢核、素材盤點", "mission": "盤點背包裡已經擁有的素材，準備進入深層關卡。", "goal": "確認你已經帶著足夠素材往前走，並從驛站銜接主線高地。", "reward": "進階冒險者稱號", "takeaway": ["整理目前所得", "辨識還缺什麼", "為後續深寫做準備"], "ai": "你可以請 AI 檢查：目前素材是否已包含事件、人物、情緒與轉折？", "icon": "🏅"}, {"week": 10, "title": "情緒洞穴入口", "region": "情緒洞穴", "stage": "情緒整理", "summary": "情緒照護、流心瓶", "mission": "辨識情緒，不急著打敗它，先學會看見它。", "goal": "學會和自己的情緒同處。", "reward": "情緒命名技能", "takeaway": ["更精確地辨識情緒", "不只用「開心／難過」概括", "建立情緒書寫能力"], "ai": "若不知道怎麼說，可以請 AI 提供更多情緒詞，幫你找到更接近的感受名稱。", "icon": "💧"}, {"week": 11, "title": "情緒年史", "region": "情緒洞穴", "stage": "情緒整理", "summary": "《親愛的我》、情緒年史、情緒拼圖", "mission": "看見自己的情緒軌跡與因應方式。", "goal": "把情緒變化整理成可理解的地圖。", "reward": "生命素材庫 B", "takeaway": ["理解情緒的時間線", "看見壓力與回應方式", "更接近自我覺察"], "ai": "可以請 AI 協助整理：哪些情緒反覆出現？哪些時刻是轉折點？", "icon": "🪞"}, {"week": 12, "title": "AI 鏡像之門", "region": "鏡像之門", "stage": "AI 對話", "summary": "AI 生命訪談員", "mission": "讓 AI 只提問不代寫，幫你把故事問得更清楚。", "goal": "讓故事從模糊走向具體，並可直接回到驛站整合素材。", "reward": "AI NPC 夥伴", "takeaway": ["體驗 AI 作為反思鷹架", "看見故事中的空白處", "讓敘事變得更具體"], "ai": "核心規則：AI 可以提問、回饋、照鏡子，但不能代替你寫出生命經驗。", "icon": "✨"}, {"week": 13, "title": "生命圖像", "region": "鏡像之門", "stage": "人機再詮釋", "summary": "生命圖像創作、人機再詮釋比較", "mission": "把故事變成圖像，比較「我如何表達」與「AI 如何理解」。", "goal": "打開文字之外的另一種敘事視角，並從鏡像之門銜接驛站。", "reward": "圖像轉譯技能", "takeaway": ["把故事轉成圖像", "比較人與 AI 的詮釋差異", "深化自我理解"], "ai": "把自己的關鍵詞給 AI 產圖，再比較哪些地方接近你、哪些地方偏離你。", "icon": "🖼️"}, {"week": 14, "title": "主線任務", "region": "主線高地", "stage": "主線推進", "summary": "1000 字生命故事初稿", "mission": "把前面蒐集的碎片整合成完整初稿。", "goal": "把零散碎片串成真正的主線，從驛站正式登上主線高地。", "reward": "初稿 v1", "takeaway": ["完成第一版完整生命故事", "把素材組織成敘事", "建立主題與重心"], "ai": "可以請 AI 從「結構、細節、轉折、主題」四個面向給你回饋。", "icon": "✍️"}, {"week": 15, "title": "真假試煉", "region": "主線高地", "stage": "AI 判讀", "summary": "AI 協作與判讀：比較三個案例，辨識代寫、虛構細節與提問協作的差異。", "mission": "閱讀 AI 協作指南，以自己的匿名生命素材練習對話，判斷哪些建議要接受、修改或拒絕。12/7 課堂將說明協作方向、方法與限制。", "goal": "透過提問回望自己的經驗，保留作者聲音與詮釋權。", "reward": "AI 判讀技能", "takeaway": ["辨識 AI 代寫與提問協作的差異", "保留自己的感受、觀點與語氣", "整理生命素材與協作紀錄"], "ai": "可以請 AI 一次問一個問題，幫你回想細節與釐清感受；不得虛構經驗、強加意義或正向結局，也不要直接生成或擴寫整篇期末作品。", "icon": "🧭"}, {"week": 16, "title": "重寫之塔", "region": "重寫之塔", "stage": "修訂定稿", "summary": "生命故事修訂與定稿：檢視故事脈絡、具體細節與自己的觀點。", "mission": "回看自己的初稿與第十五週的協作紀錄，選擇要接受、修改或拒絕的回饋，完成修訂，並簡要說明修改了什麼、為什麼這樣改。", "goal": "讓故事更清楚地表達自己的經驗與感受，保留個人聲音。", "reward": "定稿 v2", "takeaway": ["完成生命故事定稿", "說明修訂內容與理由", "確認故事中的細節、感受與觀點都符合自己的經驗"], "ai": "可以協助整理架構、修正錯字、局部潤飾或製作圖像與影音；生命經驗、感受與意義由你自己確認，作品由你完成。", "icon": "🏰"}, {"week": 17, "title": "轉職關卡", "region": "創作港", "stage": "作品完成", "summary": "期末作品完成與繳交：文字、圖像或影音三選一。", "mission": "完成選定形式的生命故事，填寫班級、學號、姓名、作品名稱與敘事形式（A／B／C），繳交至 FlipClass 課程作業區；期限另行公告。圖像與影音不必另繳千字文章。", "goal": "以自己選擇的媒介呈現生命故事，尊重分享與保留隱私的選擇。", "reward": "我的生命故事作品", "takeaway": ["完成三種形式其中一種期末作品", "確認作品基本資料與 AI 協作使用方式", "自行決定願意分享的內容，不強制公開作品"], "ai": "評量重點是生命經驗、敘事、自我觀照與媒介表達，不是美編或剪輯技術。若使用 AI，請簡要標示方式或保留協作紀錄。", "icon": "🎨"}, {"week": 18, "title": "最終 Boss", "region": "終章劇場", "stage": "成果展演", "summary": "成果展、人生藍圖、課程回饋、BRS 後測", "mission": "回望整學期，想一想：我會帶著這個故事走向哪裡？", "goal": "完成展演，帶著你的故事離開地圖。", "reward": "我的下一章", "takeaway": ["整理整學期收穫", "完成展演分享", "帶著更清楚的自己前進"], "ai": "最終回顧時，可以問 AI：這段旅程裡，我最大的改變是什麼？我下一步想走去哪裡？", "icon": "👑"}];
 const hotspotEls = Array.from(document.querySelectorAll('.hotspot'));
@@ -262,12 +343,13 @@ function setActive(n) {
   document.getElementById('reward').textContent = w.reward;
   document.getElementById('rewardIcon').textContent = w.icon || '✨';
   document.getElementById('aiTip').textContent = w.ai;
-  document.querySelectorAll('[data-resource-week]').forEach(el => {
-    el.hidden = Number(el.dataset.resourceWeek) !== n;
-  });
+  showWeekContent(n);
   document.getElementById('takeaway').innerHTML = w.takeaway.map(t => '<li>' + t + '</li>').join('');
   hotspotEls.forEach(el => el.classList.toggle('active', Number(el.dataset.week)===n));
-  chipEls.forEach(el => el.classList.toggle('active', Number(el.dataset.week)===n));
+  chipEls.forEach(el => {
+    el.classList.toggle('active', Number(el.dataset.week)===n);
+    el.setAttribute('aria-pressed', String(Number(el.dataset.week) === n));
+  });
 }
 const selectWeek = n => {
   setActive(n);
@@ -280,6 +362,10 @@ const restoreWeek = () => {
 };
 hotspotEls.forEach(el => el.addEventListener('click', () => selectWeek(Number(el.dataset.week))));
 chipEls.forEach(el => el.addEventListener('click', () => selectWeek(Number(el.dataset.week))));
+detailSwitches.forEach(button => button.addEventListener('click', () => {
+  selectWeek(Number(button.dataset.detailWeek));
+  scrollToContent(weekDetails);
+}));
 window.addEventListener('hashchange', restoreWeek);
 restoreWeek();
 
