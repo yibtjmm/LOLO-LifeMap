@@ -109,16 +109,12 @@ h1 { margin:0; font-size:clamp(38px,4.7vw,68px); line-height:1.04; letter-spacin
 .score-list li, .guide-list li { margin-bottom:6px; }
 .score-item strong { color:#fff; }
 .map-note { margin-top:12px; text-align:center; color:#8a86a1; font-size:13px; }
-.final-notice { padding:20px 24px; margin-bottom:18px; border-color:rgba(199,156,66,.35); }
-.final-notice h2 { margin:0 0 8px; font-size:24px; }
-.final-notice p { margin:0 0 14px; line-height:1.8; }
 .task-links { display:flex; flex-wrap:wrap; gap:10px; }
 .task-link { display:inline-flex; align-items:center; min-height:44px; padding:10px 15px; border:1px solid var(--line); border-radius:14px; background:#f1ecff; color:#59458d; font-weight:800; text-decoration:none; }
 .task-link:hover { background:#e5ddfa; }
 .task-link:focus-visible { outline:3px solid #a67a16; outline-offset:3px; }
 .side .task-link { background:#e9ecff; color:#35365b; }
-.final-task[hidden] { display:none; }
-.final-task p { margin:0 0 12px; }
+.week-resource[hidden] { display:none; }
 .modal {
   position:fixed; inset:0; z-index:30; display:none; align-items:center; justify-content:center; padding:24px;
   background:rgba(83,76,121,.28); backdrop-filter:blur(8px);
@@ -157,15 +153,6 @@ h1 { margin:0; font-size:clamp(38px,4.7vw,68px); line-height:1.04; letter-spacin
       </div>
     </div>
   </div>
-
-  <section class="card final-notice" aria-labelledby="finalNoticeTitle">
-    <h2 id="finalNoticeTitle">第 15–17 週｜我的生命故事・終章任務</h2>
-    <p>期末作品從文字、圖像、影音中任選一種。12/7 課堂將說明 AI 協作方法與限制；請先回顧自己的生命經驗、蒐集素材，讓 AI 陪你提問與思考。</p>
-    <div class="task-links">
-      <a class="task-link" href="final-story.html">期末作品說明・三種形式與評分</a>
-      <a class="task-link" href="ai-guide.html">AI 協作指南・案例與指令</a>
-    </div>
-  </section>
 
   <section class="layout">
     <div class="card map-card">
@@ -214,13 +201,17 @@ h1 { margin:0; font-size:clamp(38px,4.7vw,68px); line-height:1.04; letter-spacin
       <div class="section"><h3>本關你會帶走</h3><ul class="list" id="takeaway"></ul></div>
       <div class="section"><h3>AI 夥伴提示</h3><div class="text" id="aiTip"></div></div>
 
-      <section class="section final-task" id="finalTask" hidden aria-labelledby="finalTaskTitle">
-        <h3 id="finalTaskTitle">終章任務・完整說明</h3>
-        <p class="text">文字約 1000 字、圖像建議 6–10 張、影音 2–3 分鐘，三選一即可。圖像與影音不必另繳千字文章；不強制公開作品。</p>
-        <p class="text">作品評分：生命經驗 25%・敘事能力 25%・自我觀照 30%・媒介表達 20%。繳交至 FlipClass，期限另行公告。</p>
+      <section class="section week-resource" id="aiTask" data-resource-week="15" hidden aria-labelledby="aiTaskTitle">
+        <h3 id="aiTaskTitle">真假試煉・AI 協作實作</h3>
+        <div class="task-links">
+          <a class="task-link" href="ai-guide.html">閱讀三個案例與複製協作指令</a>
+        </div>
+      </section>
+
+      <section class="section week-resource" id="finalTask" data-resource-week="17" hidden aria-labelledby="finalTaskTitle">
+        <h3 id="finalTaskTitle">期末作品・形式、評分與繳交</h3>
         <div class="task-links">
           <a class="task-link" href="final-story.html">查看作品形式、評分與繳交資訊</a>
-          <a class="task-link" href="ai-guide.html">閱讀三個案例與複製協作指令</a>
         </div>
       </section>
 
@@ -251,7 +242,7 @@ h1 { margin:0; font-size:clamp(38px,4.7vw,68px); line-height:1.04; letter-spacin
 </div>
 
 <script>
-const weeks = [{"week": 1, "title": "新手登入", "region": "新手村", "stage": "起點區", "summary": "課程說明、薩提爾自我價值宣言、三個美好特質", "mission": "建立你的冒險者角色卡，寫下三個美好特質。", "goal": "完成自我介紹並留下第一張角色資料。", "reward": "角色卡 ×1", "takeaway": ["認識自己的起點", "完成角色設定", "建立本學期的冒險身份"], "ai": "如果不知道從哪裡開始，可以先想：別人眼中的我，和我心中的我，有什麼不一樣？", "icon": "🪪"}, {"week": 2, "title": "讀自己的履歷", "region": "新手村", "stage": "起點區", "summary": "辛波絲卡〈寫履歷表〉", "mission": "練習從文字裡看見自己，不只寫經歷，也寫你如何理解自己。", "goal": "把「我是誰」寫得比傳統履歷更真實。", "reward": "另類履歷 ×1", "takeaway": ["跳出制式自我介紹", "看見個人經驗的價值", "為故事建立自我視角"], "ai": "你可以問 AI：如果一份履歷要看出一個人的性格與生命感，應該補上哪些細節？", "icon": "📄"}, {"week": 3, "title": "技能工坊", "region": "故事平原", "stage": "敘事練習", "summary": "創意履歷＋心智圖", "mission": "把自己的生命關鍵字整理成心智圖。", "goal": "完成第一版生命地圖，建立你的技能樹。", "reward": "心智圖技能 ×1", "takeaway": ["整理生命關鍵字", "看見經驗之間的連結", "建立故事素材庫"], "ai": "如果素材很多，可以請 AI 協助分類：人物、事件、感受、轉折。", "icon": "🧠"}, {"week": 4, "title": "故事之門", "region": "故事平原", "stage": "敘事練習", "summary": "妙語說書人、敘事練習", "mission": "完成 60 秒生命小故事，練習事件、人物、轉折與細節。", "goal": "打開「怎麼說一個故事」的大門。", "reward": "故事說法 ×1", "takeaway": ["知道故事不是流水帳", "掌握轉折與節奏", "練習把經驗說給別人聽"], "ai": "你可以請 AI 幫你判斷：這段故事的起點、衝突、轉折和收束各在哪裡？", "icon": "📜"}, {"week": 5, "title": "氣味傳送點", "region": "記憶森林", "stage": "感官探索", "summary": "〈氣味〉、感官書寫", "mission": "從嗅覺打開記憶，寫下一段感官碎片。", "goal": "把抽象回憶寫成可被感覺到的畫面。", "reward": "感官碎片 ×1", "takeaway": ["用感官喚醒回憶", "讓文字變得有畫面", "蒐集細膩的故事質地"], "ai": "可以請 AI 追問：這段回憶除了氣味，還有什麼聲音、光線、觸感？", "icon": "🌿"}, {"week": 6, "title": "生命地圖", "region": "記憶森林", "stage": "感官探索", "summary": "感官生命地圖", "mission": "把人物、場景、聲音與氣味放上你的地圖。", "goal": "讓你的記憶地景成形。", "reward": "生命素材庫 A", "takeaway": ["回憶不再零散", "開始形成生命地景", "為主線鋪出更多路徑"], "ai": "如果卡住，可以請 AI 把素材整理成「地點—人物—情緒—事件」四欄。", "icon": "🧺"}, {"week": 7, "title": "物件召喚", "region": "關係迷宮", "stage": "關係線索", "summary": "紀念品九宮格", "mission": "從一件物品打開一段故事，也打開一段關係。", "goal": "找到物件背後的人與情感。", "reward": "物件故事 ×1", "takeaway": ["從物件回到關係", "看見故事中的重要他人", "找到回憶的情感入口"], "ai": "你可以讓 AI 問：這件物品為什麼留下來？它替你保留了什麼？", "icon": "🧸"}, {"week": 8, "title": "故事種子", "region": "關係迷宮", "stage": "主線解鎖", "summary": "選一條故事線", "mission": "從前面的素材中選出一件最想寫的事，完成 200 字故事種子。", "goal": "主線任務正式解鎖。從這一週開始，故事不再只是素材，而會開始聚焦成一條主線。", "reward": "故事種子 ×1", "takeaway": ["一個清楚的故事焦點", "一條可發展的主線", "後續 1000 字生命故事的起點"], "ai": "先從最有感覺的一件事開始，不必一次寫完人生。真正重要的，是找到你最想說的入口。", "icon": "🌱"}, {"week": 9, "title": "中途補給站", "region": "驛站", "stage": "素材盤點", "summary": "期中檢核、素材盤點", "mission": "盤點背包裡已經擁有的素材，準備進入深層關卡。", "goal": "確認你已經帶著足夠素材往前走，並從驛站銜接主線高地。", "reward": "進階冒險者稱號", "takeaway": ["整理目前所得", "辨識還缺什麼", "為後續深寫做準備"], "ai": "你可以請 AI 檢查：目前素材是否已包含事件、人物、情緒與轉折？", "icon": "🏅"}, {"week": 10, "title": "情緒洞穴入口", "region": "情緒洞穴", "stage": "情緒整理", "summary": "情緒照護、流心瓶", "mission": "辨識情緒，不急著打敗它，先學會看見它。", "goal": "學會和自己的情緒同處。", "reward": "情緒命名技能", "takeaway": ["更精確地辨識情緒", "不只用「開心／難過」概括", "建立情緒書寫能力"], "ai": "若不知道怎麼說，可以請 AI 提供更多情緒詞，幫你找到更接近的感受名稱。", "icon": "💧"}, {"week": 11, "title": "情緒年史", "region": "情緒洞穴", "stage": "情緒整理", "summary": "《親愛的我》、情緒年史、情緒拼圖", "mission": "看見自己的情緒軌跡與因應方式。", "goal": "把情緒變化整理成可理解的地圖。", "reward": "生命素材庫 B", "takeaway": ["理解情緒的時間線", "看見壓力與回應方式", "更接近自我覺察"], "ai": "可以請 AI 協助整理：哪些情緒反覆出現？哪些時刻是轉折點？", "icon": "🪞"}, {"week": 12, "title": "AI 鏡像之門", "region": "鏡像之門", "stage": "AI 對話", "summary": "AI 生命訪談員", "mission": "讓 AI 只提問不代寫，幫你把故事問得更清楚。", "goal": "讓故事從模糊走向具體，並可直接回到驛站整合素材。", "reward": "AI NPC 夥伴", "takeaway": ["體驗 AI 作為反思鷹架", "看見故事中的空白處", "讓敘事變得更具體"], "ai": "核心規則：AI 可以提問、回饋、照鏡子，但不能代替你寫出生命經驗。", "icon": "✨"}, {"week": 13, "title": "生命圖像", "region": "鏡像之門", "stage": "人機再詮釋", "summary": "生命圖像創作、人機再詮釋比較", "mission": "把故事變成圖像，比較「我如何表達」與「AI 如何理解」。", "goal": "打開文字之外的另一種敘事視角，並從鏡像之門銜接驛站。", "reward": "圖像轉譯技能", "takeaway": ["把故事轉成圖像", "比較人與 AI 的詮釋差異", "深化自我理解"], "ai": "把自己的關鍵詞給 AI 產圖，再比較哪些地方接近你、哪些地方偏離你。", "icon": "🖼️"}, {"week": 14, "title": "主線任務", "region": "主線高地", "stage": "主線推進", "summary": "1000 字生命故事初稿", "mission": "把前面蒐集的碎片整合成完整初稿。", "goal": "把零散碎片串成真正的主線，從驛站正式登上主線高地。", "reward": "初稿 v1", "takeaway": ["完成第一版完整生命故事", "把素材組織成敘事", "建立主題與重心"], "ai": "可以請 AI 從「結構、細節、轉折、主題」四個面向給你回饋。", "icon": "✍️"}, {"week": 15, "title": "真假試煉", "region": "主線高地", "stage": "AI 判讀", "summary": "AI 協作與判讀：比較三個案例，辨識代寫、虛構細節與提問協作的差異。", "mission": "閱讀 AI 協作指南，以自己的匿名生命素材練習對話，判斷哪些建議要接受、修改或拒絕。12/7 課堂將說明協作方向、方法與限制。", "goal": "透過提問回望自己的經驗，保留作者聲音與詮釋權。", "reward": "AI 判讀技能", "takeaway": ["辨識 AI 代寫與提問協作的差異", "保留自己的感受、觀點與語氣", "整理生命素材與協作紀錄"], "ai": "可以請 AI 一次問一個問題，幫你回想細節與釐清感受；不得虛構經驗、強加意義或正向結局，也不要直接生成或擴寫整篇期末作品。", "icon": "🧭"}, {"week": 16, "title": "重寫之塔", "region": "重寫之塔", "stage": "修訂定稿", "summary": "我的生命故事：選擇文字、圖像或影音，整理素材並修訂敘事。", "mission": "三種形式任選一種：文字約 1000 字、圖像建議 6–10 張（搭配文字或口述）、影音 2–3 分鐘。回望、感受、連結、理解與未完待續可作為創作線索。", "goal": "由自己決定故事的內容與形式，完成保有個人聲音的作品。", "reward": "定稿 v2", "takeaway": ["選定一種適合自己的敘事形式", "依回饋修訂故事脈絡與表達", "理解自己的敘事選擇，保留未完成與不確定"], "ai": "可以協助整理架構、修正錯字、局部潤飾或製作圖像與影音；生命經驗、感受與意義由你自己確認，作品由你完成。", "icon": "🏰"}, {"week": 17, "title": "轉職關卡", "region": "創作港", "stage": "作品完成", "summary": "期末作品完成與繳交：文字、圖像或影音三選一。", "mission": "完成選定形式的生命故事，填寫班級、學號、姓名、作品名稱與敘事形式（A／B／C），繳交至 FlipClass 課程作業區；期限另行公告。圖像與影音不必另繳千字文章。", "goal": "以自己選擇的媒介呈現生命故事，尊重分享與保留隱私的選擇。", "reward": "我的生命故事作品", "takeaway": ["完成三種形式其中一種期末作品", "確認作品基本資料與 AI 協作使用方式", "自行決定願意分享的內容，不強制公開作品"], "ai": "評量重點是生命經驗、敘事、自我觀照與媒介表達，不是美編或剪輯技術。若使用 AI，請簡要標示方式或保留協作紀錄。", "icon": "🎨"}, {"week": 18, "title": "最終 Boss", "region": "終章劇場", "stage": "成果展演", "summary": "成果展、人生藍圖、課程回饋、BRS 後測", "mission": "回望整學期，想一想：我會帶著這個故事走向哪裡？", "goal": "完成展演，帶著你的故事離開地圖。", "reward": "我的下一章", "takeaway": ["整理整學期收穫", "完成展演分享", "帶著更清楚的自己前進"], "ai": "最終回顧時，可以問 AI：這段旅程裡，我最大的改變是什麼？我下一步想走去哪裡？", "icon": "👑"}];
+const weeks = [{"week": 1, "title": "新手登入", "region": "新手村", "stage": "起點區", "summary": "課程說明、薩提爾自我價值宣言、三個美好特質", "mission": "建立你的冒險者角色卡，寫下三個美好特質。", "goal": "完成自我介紹並留下第一張角色資料。", "reward": "角色卡 ×1", "takeaway": ["認識自己的起點", "完成角色設定", "建立本學期的冒險身份"], "ai": "如果不知道從哪裡開始，可以先想：別人眼中的我，和我心中的我，有什麼不一樣？", "icon": "🪪"}, {"week": 2, "title": "讀自己的履歷", "region": "新手村", "stage": "起點區", "summary": "辛波絲卡〈寫履歷表〉", "mission": "練習從文字裡看見自己，不只寫經歷，也寫你如何理解自己。", "goal": "把「我是誰」寫得比傳統履歷更真實。", "reward": "另類履歷 ×1", "takeaway": ["跳出制式自我介紹", "看見個人經驗的價值", "為故事建立自我視角"], "ai": "你可以問 AI：如果一份履歷要看出一個人的性格與生命感，應該補上哪些細節？", "icon": "📄"}, {"week": 3, "title": "技能工坊", "region": "故事平原", "stage": "敘事練習", "summary": "創意履歷＋心智圖", "mission": "把自己的生命關鍵字整理成心智圖。", "goal": "完成第一版生命地圖，建立你的技能樹。", "reward": "心智圖技能 ×1", "takeaway": ["整理生命關鍵字", "看見經驗之間的連結", "建立故事素材庫"], "ai": "如果素材很多，可以請 AI 協助分類：人物、事件、感受、轉折。", "icon": "🧠"}, {"week": 4, "title": "故事之門", "region": "故事平原", "stage": "敘事練習", "summary": "妙語說書人、敘事練習", "mission": "完成 60 秒生命小故事，練習事件、人物、轉折與細節。", "goal": "打開「怎麼說一個故事」的大門。", "reward": "故事說法 ×1", "takeaway": ["知道故事不是流水帳", "掌握轉折與節奏", "練習把經驗說給別人聽"], "ai": "你可以請 AI 幫你判斷：這段故事的起點、衝突、轉折和收束各在哪裡？", "icon": "📜"}, {"week": 5, "title": "氣味傳送點", "region": "記憶森林", "stage": "感官探索", "summary": "〈氣味〉、感官書寫", "mission": "從嗅覺打開記憶，寫下一段感官碎片。", "goal": "把抽象回憶寫成可被感覺到的畫面。", "reward": "感官碎片 ×1", "takeaway": ["用感官喚醒回憶", "讓文字變得有畫面", "蒐集細膩的故事質地"], "ai": "可以請 AI 追問：這段回憶除了氣味，還有什麼聲音、光線、觸感？", "icon": "🌿"}, {"week": 6, "title": "生命地圖", "region": "記憶森林", "stage": "感官探索", "summary": "感官生命地圖", "mission": "把人物、場景、聲音與氣味放上你的地圖。", "goal": "讓你的記憶地景成形。", "reward": "生命素材庫 A", "takeaway": ["回憶不再零散", "開始形成生命地景", "為主線鋪出更多路徑"], "ai": "如果卡住，可以請 AI 把素材整理成「地點—人物—情緒—事件」四欄。", "icon": "🧺"}, {"week": 7, "title": "物件召喚", "region": "關係迷宮", "stage": "關係線索", "summary": "紀念品九宮格", "mission": "從一件物品打開一段故事，也打開一段關係。", "goal": "找到物件背後的人與情感。", "reward": "物件故事 ×1", "takeaway": ["從物件回到關係", "看見故事中的重要他人", "找到回憶的情感入口"], "ai": "你可以讓 AI 問：這件物品為什麼留下來？它替你保留了什麼？", "icon": "🧸"}, {"week": 8, "title": "故事種子", "region": "關係迷宮", "stage": "主線解鎖", "summary": "選一條故事線", "mission": "從前面的素材中選出一件最想寫的事，完成 200 字故事種子。", "goal": "主線任務正式解鎖。從這一週開始，故事不再只是素材，而會開始聚焦成一條主線。", "reward": "故事種子 ×1", "takeaway": ["一個清楚的故事焦點", "一條可發展的主線", "後續 1000 字生命故事的起點"], "ai": "先從最有感覺的一件事開始，不必一次寫完人生。真正重要的，是找到你最想說的入口。", "icon": "🌱"}, {"week": 9, "title": "中途補給站", "region": "驛站", "stage": "素材盤點", "summary": "期中檢核、素材盤點", "mission": "盤點背包裡已經擁有的素材，準備進入深層關卡。", "goal": "確認你已經帶著足夠素材往前走，並從驛站銜接主線高地。", "reward": "進階冒險者稱號", "takeaway": ["整理目前所得", "辨識還缺什麼", "為後續深寫做準備"], "ai": "你可以請 AI 檢查：目前素材是否已包含事件、人物、情緒與轉折？", "icon": "🏅"}, {"week": 10, "title": "情緒洞穴入口", "region": "情緒洞穴", "stage": "情緒整理", "summary": "情緒照護、流心瓶", "mission": "辨識情緒，不急著打敗它，先學會看見它。", "goal": "學會和自己的情緒同處。", "reward": "情緒命名技能", "takeaway": ["更精確地辨識情緒", "不只用「開心／難過」概括", "建立情緒書寫能力"], "ai": "若不知道怎麼說，可以請 AI 提供更多情緒詞，幫你找到更接近的感受名稱。", "icon": "💧"}, {"week": 11, "title": "情緒年史", "region": "情緒洞穴", "stage": "情緒整理", "summary": "《親愛的我》、情緒年史、情緒拼圖", "mission": "看見自己的情緒軌跡與因應方式。", "goal": "把情緒變化整理成可理解的地圖。", "reward": "生命素材庫 B", "takeaway": ["理解情緒的時間線", "看見壓力與回應方式", "更接近自我覺察"], "ai": "可以請 AI 協助整理：哪些情緒反覆出現？哪些時刻是轉折點？", "icon": "🪞"}, {"week": 12, "title": "AI 鏡像之門", "region": "鏡像之門", "stage": "AI 對話", "summary": "AI 生命訪談員", "mission": "讓 AI 只提問不代寫，幫你把故事問得更清楚。", "goal": "讓故事從模糊走向具體，並可直接回到驛站整合素材。", "reward": "AI NPC 夥伴", "takeaway": ["體驗 AI 作為反思鷹架", "看見故事中的空白處", "讓敘事變得更具體"], "ai": "核心規則：AI 可以提問、回饋、照鏡子，但不能代替你寫出生命經驗。", "icon": "✨"}, {"week": 13, "title": "生命圖像", "region": "鏡像之門", "stage": "人機再詮釋", "summary": "生命圖像創作、人機再詮釋比較", "mission": "把故事變成圖像，比較「我如何表達」與「AI 如何理解」。", "goal": "打開文字之外的另一種敘事視角，並從鏡像之門銜接驛站。", "reward": "圖像轉譯技能", "takeaway": ["把故事轉成圖像", "比較人與 AI 的詮釋差異", "深化自我理解"], "ai": "把自己的關鍵詞給 AI 產圖，再比較哪些地方接近你、哪些地方偏離你。", "icon": "🖼️"}, {"week": 14, "title": "主線任務", "region": "主線高地", "stage": "主線推進", "summary": "1000 字生命故事初稿", "mission": "把前面蒐集的碎片整合成完整初稿。", "goal": "把零散碎片串成真正的主線，從驛站正式登上主線高地。", "reward": "初稿 v1", "takeaway": ["完成第一版完整生命故事", "把素材組織成敘事", "建立主題與重心"], "ai": "可以請 AI 從「結構、細節、轉折、主題」四個面向給你回饋。", "icon": "✍️"}, {"week": 15, "title": "真假試煉", "region": "主線高地", "stage": "AI 判讀", "summary": "AI 協作與判讀：比較三個案例，辨識代寫、虛構細節與提問協作的差異。", "mission": "閱讀 AI 協作指南，以自己的匿名生命素材練習對話，判斷哪些建議要接受、修改或拒絕。12/7 課堂將說明協作方向、方法與限制。", "goal": "透過提問回望自己的經驗，保留作者聲音與詮釋權。", "reward": "AI 判讀技能", "takeaway": ["辨識 AI 代寫與提問協作的差異", "保留自己的感受、觀點與語氣", "整理生命素材與協作紀錄"], "ai": "可以請 AI 一次問一個問題，幫你回想細節與釐清感受；不得虛構經驗、強加意義或正向結局，也不要直接生成或擴寫整篇期末作品。", "icon": "🧭"}, {"week": 16, "title": "重寫之塔", "region": "重寫之塔", "stage": "修訂定稿", "summary": "生命故事修訂與定稿：檢視故事脈絡、具體細節與自己的觀點。", "mission": "回看自己的初稿與第十五週的協作紀錄，選擇要接受、修改或拒絕的回饋，完成修訂，並簡要說明修改了什麼、為什麼這樣改。", "goal": "讓故事更清楚地表達自己的經驗與感受，保留個人聲音。", "reward": "定稿 v2", "takeaway": ["完成生命故事定稿", "說明修訂內容與理由", "確認故事中的細節、感受與觀點都符合自己的經驗"], "ai": "可以協助整理架構、修正錯字、局部潤飾或製作圖像與影音；生命經驗、感受與意義由你自己確認，作品由你完成。", "icon": "🏰"}, {"week": 17, "title": "轉職關卡", "region": "創作港", "stage": "作品完成", "summary": "期末作品完成與繳交：文字、圖像或影音三選一。", "mission": "完成選定形式的生命故事，填寫班級、學號、姓名、作品名稱與敘事形式（A／B／C），繳交至 FlipClass 課程作業區；期限另行公告。圖像與影音不必另繳千字文章。", "goal": "以自己選擇的媒介呈現生命故事，尊重分享與保留隱私的選擇。", "reward": "我的生命故事作品", "takeaway": ["完成三種形式其中一種期末作品", "確認作品基本資料與 AI 協作使用方式", "自行決定願意分享的內容，不強制公開作品"], "ai": "評量重點是生命經驗、敘事、自我觀照與媒介表達，不是美編或剪輯技術。若使用 AI，請簡要標示方式或保留協作紀錄。", "icon": "🎨"}, {"week": 18, "title": "最終 Boss", "region": "終章劇場", "stage": "成果展演", "summary": "成果展、人生藍圖、課程回饋、BRS 後測", "mission": "回望整學期，想一想：我會帶著這個故事走向哪裡？", "goal": "完成展演，帶著你的故事離開地圖。", "reward": "我的下一章", "takeaway": ["整理整學期收穫", "完成展演分享", "帶著更清楚的自己前進"], "ai": "最終回顧時，可以問 AI：這段旅程裡，我最大的改變是什麼？我下一步想走去哪裡？", "icon": "👑"}];
 const hotspotEls = Array.from(document.querySelectorAll('.hotspot'));
 const weekChips = document.getElementById('weekChips');
 weekChips.innerHTML = weeks.map(w => `<button class="week-chip ${
@@ -271,7 +262,9 @@ function setActive(n) {
   document.getElementById('reward').textContent = w.reward;
   document.getElementById('rewardIcon').textContent = w.icon || '✨';
   document.getElementById('aiTip').textContent = w.ai;
-  document.getElementById('finalTask').hidden = n < 15 || n > 17;
+  document.querySelectorAll('[data-resource-week]').forEach(el => {
+    el.hidden = Number(el.dataset.resourceWeek) !== n;
+  });
   document.getElementById('takeaway').innerHTML = w.takeaway.map(t => '<li>' + t + '</li>').join('');
   hotspotEls.forEach(el => el.classList.toggle('active', Number(el.dataset.week)===n));
   chipEls.forEach(el => el.classList.toggle('active', Number(el.dataset.week)===n));
